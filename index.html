@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tutorband – Sandwip Tuition Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" aria-label="tutorband হোম">
+        <img src="images/logo.png" alt="tutorband – Sandwip Tuition Service" width="484" height="120" />
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav__link active" data-bn="হোম" data-en="Home">হোম</a>
+        <a href="#tutors" class="nav__link" data-bn="টিউটর" data-en="Tutor">টিউটর</a>
+        <a href="#tuitions" class="nav__link" data-bn="টিউশন" data-en="Tuition">টিউশন</a>
+        <a href="#books" class="nav__link" data-bn="পুরাতন বই" data-en="Old books">পুরাতন বই</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="lang" id="langBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          <span id="langLabel">En</span>
+        </button>
+        <a href="tel:16910" class="hotline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>
+          16910
+        </a>
+        <a href="#" class="btn btn--primary" id="loginBtn">Login</a>
+        <div class="user" id="userBox" hidden>
+          <button class="user__btn" id="userBtn" aria-haspopup="true">
+            <span class="user__avatar" id="userAvatar"></span>
+            <span class="user__name" id="userName"></span>
+            <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="currentColor"/></svg>
+          </button>
+          <div class="user__menu" id="userMenu">
+            <div class="user__info">
+              <strong id="userFull"></strong>
+              <span class="role-badge" id="userRole"></span>
+              <small id="userContact"></small>
+            </div>
+            <button type="button" id="profileBtn" data-bn="আমার প্রোফাইল" data-en="My profile">আমার প্রোফাইল</button>
+            <button type="button" id="logoutBtn" class="danger" data-bn="লগ আউট" data-en="Log out">লগ আউট</button>
+          </div>
+        </div>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-home" class="view">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 200 160" width="100%" height="100%">
+          <defs>
+            <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceef3"/></linearGradient>
+          </defs>
+          <path d="M20 30 L100 22 L100 140 L22 150 Z" fill="url(#pg)" stroke="#b8bcc7" stroke-width="1.5"/>
+          <path d="M100 22 L180 34 L178 152 L100 140 Z" fill="#f7f8fb" stroke="#b8bcc7" stroke-width="1.5"/>
+          <path d="M28 48 L88 42 M28 58 L88 52 M28 68 L80 63 M28 78 L88 72 M28 88 L70 84" stroke="#9aa0ad" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100 22 L100 140" stroke="#9aa0ad" stroke-width="2"/>
+          <circle cx="160" cy="134" r="8" fill="#e8174a"/>
+          <path d="M157 130 L164 134 L157 138 Z" fill="#fff"/>
+        </svg>
+      </div>
+
+      <h1 class="hero__title" data-bn="দেশের সবচাইতে বড় টিউটর প্ল্যাটফর্মে স্বাগতম!" data-en="Welcome to the country's largest tutor platform!">দেশের সবচাইতে বড় টিউটর প্ল্যাটফর্মে স্বাগতম!</h1>
+      <p class="hero__sub" data-bn="সেরা শিক্ষকদের পরিচিতিতে দেশের যেকোন প্রান্ত থেকে অব্যাহত থাকুক পড়াশোনার আয়োজন" data-en="Find the best tutors and keep learning from anywhere in the country">সেরা শিক্ষকদের পরিচিতিতে দেশের যেকোন প্রান্ত থেকে<br />অব্যাহত থাকুক পড়াশোনার আয়োজন</p>
+
+      <form class="search" id="searchForm">
+        <button type="button" class="search__loc" id="locBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          <span id="locLabel" data-bn="লোকেশন" data-en="Location">লোকেশন</span>
+        </button>
+        <input type="text" id="searchInput" placeholder="Search by name, dept, institution" />
+        <button type="submit" class="search__btn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <ul class="loc-menu" id="locMenu">
+          <li>আমানউল্যাহ</li><li>গাছুয়া</li><li>সন্তোষপুর</li><li>দীর্ঘাপাড়</li><li>কালাপানিয়া</li><li>হরিশপুর</li><li>বাউরিয়া</li><li>মুছাপুর</li><li>রহমতপুর</li><li>আজিমপুর</li><li>মাইটভাঙা</li><li>সারিকাইত</li><li>মগধারা</li><li>হারামিয়া</li>
+        </ul>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Top searches ===== -->
+  <section class="container top">
+    <h3 class="top__title">Top Searches</h3>
+    <div class="chips" id="chips">
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>dhaka university</button>
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>BUET</button>
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>RUET</button>
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>cuet</button>
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>sust</button>
+      <button class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>dmc</button>
+      <button class="chip chip--more" id="moreChips">8+</button>
+    </div>
+  </section>
+
+  <!-- ===== Tutors ===== -->
+  <section class="container tutors">
+    <div class="tutors__bar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="newest"><span data-bn="নিউয়েস্ট" data-en="Newest">নিউয়েস্ট</span><i class="dot"></i></button>
+        <button class="tab" data-tab="popular" data-bn="জনপ্রিয়" data-en="Popular">জনপ্রিয়</button>
+        <span class="tabs__sep">|</span>
+        <button class="type type--premium active" data-type="premium" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</button>
+        <button class="type type--general" data-type="general" data-bn="সাধারণ" data-en="General">সাধারণ</button>
+      </div>
+      <button class="filter" id="filterBtn">
+        Filter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      </button>
+    </div>
+
+    <div class="filter-panel" id="filterPanel">
+      <label>Department
+        <select id="deptFilter"><option value="">All</option><option>Physics</option><option>Mathematics</option><option>Chemistry</option><option>English</option></select>
+      </label>
+      <label>Min rating
+        <select id="ratingFilter"><option value="0">Any</option><option value="3">3+</option><option value="4">4+</option><option value="5">5</option></select>
+      </label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">কোনো টিউটর পাওয়া যায়নি</p>
+  </section>
+  </main>
+
+  <!-- =====================================================
+       TUTORS PAGE
+       ===================================================== -->
+  <section class="view" id="view-tutors" hidden>
+    <div class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <nav class="crumbs"><a href="#home">হোম</a><span>/</span>টিউটর</nav>
+          <h1>টিউটর খুঁজুন</h1>
+          <p>বিষয়, শ্রেণি আর এলাকা বাছাই করে আপনার জন্য উপযুক্ত টিউটর বের করুন</p>
+        </div>
+      </div>
+    </div>
+    <div class="container page-body">
+      <aside class="side" id="tfSide" aria-label="টিউটর ফিল্টার">
+        <div class="side__head"><h2>ফিল্টার</h2><button type="button" class="link-btn" id="tfReset">সব মুছুন</button></div>
+        <div class="sfield"><label for="tfSearch">নাম বা প্রতিষ্ঠান</label><input id="tfSearch" type="search" placeholder="যেমন: BUET, Sadia" /></div>
+        <div class="sfield"><label for="tfSubject">বিষয়</label><select id="tfSubject"></select></div>
+        <div class="sfield"><label for="tfClass">শ্রেণি</label><select id="tfClass"></select></div>
+        <div class="sfield"><label for="tfArea">এলাকা</label><select id="tfArea"></select></div>
+        <div class="sfield"><span class="sfield__label">টিউটরের লিঙ্গ</span>
+          <div class="seg">
+            <label><input type="radio" name="tfGender" value="" checked /><span>যেকোনো</span></label>
+            <label><input type="radio" name="tfGender" value="পুরুষ" /><span>পুরুষ</span></label>
+            <label><input type="radio" name="tfGender" value="মহিলা" /><span>মহিলা</span></label>
+          </div>
+        </div>
+        <div class="sfield"><label for="tfMode">পড়ানোর ধরন</label>
+          <select id="tfMode"><option value="">যেকোনো</option><option>বাসায় গিয়ে</option><option>অনলাইন</option></select></div>
+        <div class="sfield"><label for="tfFee">মাসিক বেতন</label>
+          <select id="tfFee"><option value="">যেকোনো</option><option value="0-5000">৫,০০০ টাকা পর্যন্ত</option><option value="5000-8000">৫,০০০–৮,০০০ টাকা</option><option value="8000-99999">৮,০০০ টাকার বেশি</option></select></div>
+        <div class="sfield"><label for="tfRating">রেটিং</label>
+          <select id="tfRating"><option value="0">যেকোনো</option><option value="4">৪ বা তার বেশি</option><option value="5">শুধু ৫</option></select></div>
+        <button type="button" class="btn btn--primary side__done" data-close-side>ফলাফল দেখুন</button>
+      </aside>
+      <div class="results">
+        <div class="results__bar">
+          <p class="results__count" id="tfCount"></p>
+          <div class="results__tools">
+            <button type="button" class="tool-btn side-open" data-side="tfSide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>ফিল্টার</button>
+            <label class="sort"><span>সাজান</span>
+              <select id="tfSort">
+                <option value="popular">জনপ্রিয়</option><option value="rating">রেটিং</option>
+                <option value="exp">অভিজ্ঞতা</option><option value="feeLow">বেতন: কম থেকে বেশি</option><option value="new">নতুন</option>
+              </select></label>
+          </div>
+        </div>
+        <div class="tlist" id="tfList"></div>
+        <div class="empty-state" id="tfEmpty" hidden>
+          <b>এই ফিল্টারে কোনো টিউটর পাওয়া যায়নি</b>
+          <p>কয়েকটি ফিল্টার সরিয়ে আবার দেখুন।</p>
+          <button type="button" class="btn btn--outline" data-reset="tfReset">সব ফিল্টার মুছুন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       TUITIONS PAGE
+       ===================================================== -->
+  <section class="view" id="view-tuitions" hidden>
+    <div class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <nav class="crumbs"><a href="#home">হোম</a><span>/</span>টিউশন</nav>
+          <h1>টিউশন খুঁজুন</h1>
+          <p>অভিভাবক আর শিক্ষার্থীদের দেওয়া টিউশন পোস্ট। পছন্দেরটিতে আবেদন করুন।</p>
+        </div>
+        <button type="button" class="btn btn--primary page-head__cta" id="postTuitionBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>টিউশন পোস্ট করুন</button>
+      </div>
+    </div>
+    <div class="container page-body">
+      <aside class="side" id="jfSide" aria-label="টিউশন ফিল্টার">
+        <div class="side__head"><h2>ফিল্টার</h2><button type="button" class="link-btn" id="jfReset">সব মুছুন</button></div>
+        <div class="sfield"><label for="jfSearch">খুঁজুন</label><input id="jfSearch" type="search" placeholder="বিষয়, এলাকা বা আইডি" /></div>
+        <div class="sfield"><label for="jfClass">শ্রেণি</label><select id="jfClass"></select></div>
+        <div class="sfield"><label for="jfSubject">বিষয়</label><select id="jfSubject"></select></div>
+        <div class="sfield"><label for="jfArea">এলাকা</label><select id="jfArea"></select></div>
+        <div class="sfield"><span class="sfield__label">টিউটর চাই</span>
+          <div class="seg">
+            <label><input type="radio" name="jfGender" value="" checked /><span>সব</span></label>
+            <label><input type="radio" name="jfGender" value="পুরুষ" /><span>পুরুষ</span></label>
+            <label><input type="radio" name="jfGender" value="মহিলা" /><span>মহিলা</span></label>
+          </div>
+        </div>
+        <div class="sfield"><label for="jfMode">পড়ানোর ধরন</label>
+          <select id="jfMode"><option value="">যেকোনো</option><option>বাসায় গিয়ে</option><option>অনলাইন</option></select></div>
+        <div class="sfield"><label for="jfSalary">সর্বনিম্ন বেতন</label>
+          <select id="jfSalary"><option value="0">যেকোনো</option><option value="3000">৩,০০০+</option><option value="5000">৫,০০০+</option><option value="8000">৮,০০০+</option></select></div>
+        <button type="button" class="btn btn--primary side__done" data-close-side>ফলাফল দেখুন</button>
+      </aside>
+      <div class="results">
+        <div class="ptabs" id="jfTabs"></div>
+        <div class="results__bar">
+          <p class="results__count" id="jfCount"></p>
+          <div class="results__tools">
+            <button type="button" class="tool-btn side-open" data-side="jfSide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>ফিল্টার</button>
+            <label class="sort"><span>সাজান</span>
+              <select id="jfSort"><option value="new">নতুন আগে</option><option value="salaryHigh">বেতন: বেশি থেকে কম</option><option value="salaryLow">বেতন: কম থেকে বেশি</option></select></label>
+          </div>
+        </div>
+        <div class="jlist" id="jfList"></div>
+        <div class="empty-state" id="jfEmpty" hidden>
+          <b id="jfEmptyTitle">কোনো টিউশন পাওয়া যায়নি</b>
+          <p id="jfEmptyText">কয়েকটি ফিল্টার সরিয়ে আবার দেখুন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       OLD BOOKS PAGE
+       ===================================================== -->
+  <section class="view" id="view-books" hidden>
+    <div class="page-head">
+      <div class="container page-head__inner">
+        <div>
+          <nav class="crumbs"><a href="#home">হোম</a><span>/</span>পুরাতন বই</nav>
+          <h1>পুরাতন বই</h1>
+          <p>পাশ করা শিক্ষার্থীদের বই কম দামে কিনুন, নিজের পুরোনো বই বিক্রি বা দান করুন</p>
+        </div>
+        <button type="button" class="btn btn--primary page-head__cta" id="sellBookBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>বই বিক্রি / দান করুন</button>
+      </div>
+    </div>
+    <div class="container page-body">
+      <aside class="side" id="bfSide" aria-label="বই ফিল্টার">
+        <div class="side__head"><h2>ফিল্টার</h2><button type="button" class="link-btn" id="bfReset">সব মুছুন</button></div>
+        <div class="sfield"><label for="bfSearch">বইয়ের নাম</label><input id="bfSearch" type="search" placeholder="যেমন: পদার্থবিজ্ঞান" /></div>
+        <div class="sfield"><span class="sfield__label">ধরন</span>
+          <div class="seg">
+            <label><input type="radio" name="bfType" value="" checked /><span>সব</span></label>
+            <label><input type="radio" name="bfType" value="sell" /><span>বিক্রি</span></label>
+            <label><input type="radio" name="bfType" value="free" /><span>দান</span></label>
+          </div>
+        </div>
+        <div class="sfield"><label for="bfClass">শ্রেণি</label><select id="bfClass"></select></div>
+        <div class="sfield"><label for="bfCat">বইয়ের ধরন</label><select id="bfCat"></select></div>
+        <div class="sfield"><label for="bfCond">অবস্থা</label><select id="bfCond"></select></div>
+        <div class="sfield"><label for="bfArea">এলাকা</label><select id="bfArea"></select></div>
+        <div class="sfield"><label for="bfPrice">সর্বোচ্চ দাম</label>
+          <select id="bfPrice"><option value="">যেকোনো</option><option value="200">৳ ২০০ পর্যন্ত</option><option value="500">৳ ৫০০ পর্যন্ত</option><option value="1000">৳ ১,০০০ পর্যন্ত</option></select></div>
+        <label class="check sfield"><input type="checkbox" id="bfHideSold" checked /> বিক্রি হয়ে যাওয়া বই লুকান</label>
+        <button type="button" class="btn btn--primary side__done" data-close-side>ফলাফল দেখুন</button>
+      </aside>
+      <div class="results">
+        <div class="ptabs" id="bfTabs"></div>
+        <div class="results__bar">
+          <p class="results__count" id="bfCount"></p>
+          <div class="results__tools">
+            <button type="button" class="tool-btn side-open" data-side="bfSide">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>ফিল্টার</button>
+            <label class="sort"><span>সাজান</span>
+              <select id="bfSort"><option value="new">নতুন আগে</option><option value="priceLow">দাম: কম থেকে বেশি</option><option value="priceHigh">দাম: বেশি থেকে কম</option></select></label>
+          </div>
+        </div>
+        <div class="blist" id="bfList"></div>
+        <div class="empty-state" id="bfEmpty" hidden>
+          <b id="bfEmptyTitle">কোনো বই পাওয়া যায়নি</b>
+          <p id="bfEmptyText">কয়েকটি ফিল্টার সরিয়ে আবার দেখুন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+  <!-- ===== Auth modal ===== -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" type="button" data-view="login" data-bn="সাইন ইন" data-en="Sign in">সাইন ইন</button>
+        <button class="auth-tab" type="button" data-view="register" data-bn="রেজিস্ট্রেশন" data-en="Register">রেজিস্ট্রেশন</button>
+      </div>
+
+      <!-- Sign in -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <h2 id="authHeading" data-bn="আবার স্বাগতম!" data-en="Welcome back!">আবার স্বাগতম!</h2>
+        <p class="auth-sub" data-bn="মোবাইল নম্বর বা ইমেইল আর পাসওয়ার্ড দিয়ে সাইন ইন করুন" data-en="Sign in with your mobile number or email and password">মোবাইল নম্বর বা ইমেইল আর পাসওয়ার্ড দিয়ে সাইন ইন করুন</p>
+
+        <div class="field">
+          <label for="loginId" data-bn="মোবাইল নম্বর / ইমেইল" data-en="Mobile number / Email">মোবাইল নম্বর / ইমেইল</label>
+          <input id="loginId" type="text" autocomplete="username" placeholder="01XXXXXXXXX" data-req />
+          <small class="err"></small>
+        </div>
+        <div class="field">
+          <label for="loginPass" data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</label>
+          <div class="pass">
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••" data-req />
+            <button type="button" class="pass__toggle" aria-label="পাসওয়ার্ড দেখুন">দেখুন</button>
+          </div>
+          <small class="err"></small>
+        </div>
+        <label class="check"><input type="checkbox" id="remember" checked /> <span data-bn="আমাকে মনে রাখুন" data-en="Remember me">আমাকে মনে রাখুন</span></label>
+
+        <p class="form-msg" id="loginMsg" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit" data-bn="সাইন ইন" data-en="Sign in">সাইন ইন</button>
+        <p class="switch"><span data-bn="অ্যাকাউন্ট নেই?" data-en="No account?">অ্যাকাউন্ট নেই?</span> <a href="#" data-goto="register" data-bn="রেজিস্ট্রেশন করুন" data-en="Register">রেজিস্ট্রেশন করুন</a></p>
+      </form>
+
+      <!-- Register -->
+      <form id="registerForm" class="auth-form" novalidate hidden>
+        <h2 data-bn="নতুন অ্যাকাউন্ট খুলুন" data-en="Create an account">নতুন অ্যাকাউন্ট খুলুন</h2>
+        <p class="auth-sub" data-bn="আপনি কী হিসেবে যোগ দিচ্ছেন?" data-en="How are you joining?">আপনি কী হিসেবে যোগ দিচ্ছেন?</p>
+
+        <div class="roles">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="sticker" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="grow"/>
+    <feFlood flood-color="#f1f1f3"/><feComposite in2="grow" operator="in" result="edge"/>
+    <feOffset in="grow" dx="2.5" dy="3" result="moved"/>
+    <feFlood flood-color="#a9a9ad"/><feComposite in2="moved" operator="in" result="shade"/>
+    <feMerge><feMergeNode in="shade"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter></defs></svg>
+          <label class="role">
+            <input type="radio" name="role" value="student" checked />
+            <span class="role__card">
+              <svg class="role__icon" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="স্টুডেন্ট"><g filter="url(#sticker)">
+<path d="M16 100 Q16 86 28 81 L46 74 L60 86 L74 74 L92 81 Q104 86 104 100 Z" fill="#6f7dbf" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46 74 L60 92 L74 74 L70 72 L60 84 L50 72 Z" fill="#9aa3e3"/>
+<rect x="51" y="60" width="18" height="18" fill="#fdc6a5"/>
+<path d="M51 66 Q60 74 69 66 L69 70 Q60 80 51 70 Z" fill="#bd9790"/>
+<path d="M51 62 V76 L60 86 L69 76 V62" fill="none" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="42" cy="50" r="5" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="50" r="5" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 38 V50 Q42 70 60 70 Q78 70 78 50 V38 Z" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M42 38 L60 42 L78 38 V44 L60 47 L42 44 Z" fill="#bd9790"/>
+<path d="M40 28 V40 L60 43 L80 40 V28 Z" fill="#9aa3e3" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 8 L104 28 L60 46 L16 28 Z" fill="#6f7dbf" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 31 Q60 24 80 31 V36 L60 39 L40 36 Z" fill="#9aa3e3"/>
+<path d="M22 30 V54" fill="none" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 54 c-5 0 -7 4 -6 7 c1 4 6 8 6 8 c0 0 5 -4 6 -8 c1 -3 -1 -7 -6 -7z" fill="#ffc670" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="91" r="16" fill="#95c263" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 83v16M82 91h16" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round"/></g></svg>
+              <b data-bn="স্টুডেন্ট" data-en="Student">স্টুডেন্ট</b>
+              <small data-bn="নিজের জন্য টিউটর" data-en="Tutor for myself">নিজের জন্য টিউটর</small>
+            </span>
+          </label>
+          <label class="role">
+            <input type="radio" name="role" value="guardian" />
+            <span class="role__card">
+              <svg class="role__icon" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="অভিভাবক"><g filter="url(#sticker)"><g transform="translate(-9 -15) scale(1.15)">
+<path d="M38 100 Q38 80 50 76 L60 72 L70 80 L80 72 L90 76 Q102 80 102 100 Z" fill="#6f7dbf" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 72 L70 86 L80 72 L76 70 L70 79 L64 70 Z" fill="#9aa3e3"/>
+<rect x="63" y="56" width="14" height="18" fill="#fdc6a5"/>
+<path d="M63 58 V72 L70 80 L77 72 V58" fill="none" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54 36 V46 Q54 64 70 64 Q86 64 86 46 V36 Z" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 44 Q50 20 70 18 Q90 20 88 44 Q84 34 74 32 Q64 36 54 34 Z" fill="#7a5545" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 100 Q10 88 19 85 L28 82 L35 88 L42 82 L51 85 Q58 88 58 100 Z" fill="#ffc670" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="29" y="72" width="12" height="12" fill="#fdc6a5"/>
+<path d="M29 74 V83 L35 88 L41 83 V74" fill="none" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="35" cy="64" r="12" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M23 63 Q22 50 35 50 Q48 50 47 63 Q42 56 35 57 Q28 56 23 63 Z" fill="#7a5545" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M45 52 l3 -6 l4 4 z" fill="#e8174a" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></g>
+<circle cx="90" cy="91" r="16" fill="#95c263" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 83v16M82 91h16" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round"/></g></svg>
+              <b data-bn="অভিভাবক" data-en="Guardian">অভিভাবক</b>
+              <small data-bn="সন্তানের জন্য টিউটর" data-en="Tutor for my child">সন্তানের জন্য টিউটর</small>
+            </span>
+          </label>
+          <label class="role">
+            <input type="radio" name="role" value="tutor" />
+            <span class="role__card">
+              <svg class="role__icon" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="টিউটর"><g filter="url(#sticker)">
+<rect x="8" y="10" width="54" height="40" rx="3" fill="#ffffff" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16 40 L26 30 L34 36 L48 20" fill="none" stroke="#6f7dbf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 19 H30" stroke="#9aa3e3" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M30 50 V60" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 100 Q36 84 48 80 L62 74 L72 82 L82 74 L96 80 Q108 84 108 100 Z" fill="#6f7dbf" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 74 L72 84 L82 74 Z" fill="#ffffff" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M72 84 L68 92 L72 100 L76 92 Z" fill="#e8174a" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<rect x="65" y="58" width="14" height="18" fill="#fdc6a5"/>
+<path d="M65 60 V74 L72 82 L79 74 V60" fill="none" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56 38 V48 Q56 66 72 66 Q88 66 88 48 V38 Z" fill="#fdc6a5" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M55 42 Q52 20 72 20 Q92 20 89 42 Q87 33 80 31 Q66 35 57 33 Z" fill="#4a3f5c" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="65" cy="50" r="5" fill="#ffffff" fill-opacity=".55" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<circle cx="79" cy="50" r="5" fill="#ffffff" fill-opacity=".55" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<path d="M70 50 H74" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+<path d="M44 86 L22 56" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+<circle cx="90" cy="91" r="16" fill="#95c263" stroke="#3f3a6e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 83v16M82 91h16" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round"/></g></svg>
+              <b data-bn="টিউটর" data-en="Tutor">টিউটর</b>
+              <small data-bn="টিউশন খুঁজুন" data-en="Find tuitions">টিউশন খুঁজুন</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="regName"><span data-bn="পূর্ণ নাম" data-en="Full name">পূর্ণ নাম</span> <i>*</i></label>
+            <input id="regName" type="text" autocomplete="name" placeholder="যেমন: রাকিব হাসান" data-req />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="regPhone"><span data-bn="মোবাইল নম্বর" data-en="Mobile number">মোবাইল নম্বর</span> <i>*</i></label>
+            <input id="regPhone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="01XXXXXXXXX" data-req />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="regEmail" data-bn="ইমেইল (ঐচ্ছিক)" data-en="Email (optional)">ইমেইল (ঐচ্ছিক)</label>
+            <input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="regArea"><span data-bn="এলাকা" data-en="Area">এলাকা</span> <i>*</i></label>
+            <select id="regArea" data-req>
+              <option value="">বাছাই করুন</option>
+              <option>আমানউল্যাহ</option><option>গাছুয়া</option><option>সন্তোষপুর</option><option>দীর্ঘাপাড়</option><option>কালাপানিয়া</option><option>হরিশপুর</option><option>বাউরিয়া</option><option>মুছাপুর</option><option>রহমতপুর</option><option>আজিমপুর</option><option>মাইটভাঙা</option><option>সারিকাইত</option><option>মগধারা</option><option>হারামিয়া</option>
+            </select>
+            <small class="err"></small>
+          </div>
+        </div>
+
+        <!-- Student fields -->
+        <div class="grid2 role-fields" data-for="student">
+          <div class="field">
+            <label for="stClass"><span data-bn="শ্রেণি / লেভেল" data-en="Class / Level">শ্রেণি / লেভেল</span> <i>*</i></label>
+            <select id="stClass" data-req>
+              <option value="">বাছাই করুন</option>
+              <option>১ম–৫ম শ্রেণি</option><option>৬ষ্ঠ–৮ম শ্রেণি</option><option>৯ম–১০ম (এসএসসি)</option>
+              <option>একাদশ–দ্বাদশ (এইচএসসি)</option><option>ও-লেভেল / এ-লেভেল</option><option>ভর্তি প্রস্তুতি</option>
+            </select>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="stSchool" data-bn="শিক্ষা প্রতিষ্ঠান" data-en="Institution">শিক্ষা প্রতিষ্ঠান</label>
+            <input id="stSchool" type="text" placeholder="স্কুল / কলেজের নাম" />
+            <small class="err"></small>
+          </div>
+        </div>
+
+        <!-- Guardian fields -->
+        <div class="grid2 role-fields" data-for="guardian" hidden>
+          <div class="field">
+            <label for="gdChild"><span data-bn="সন্তানের নাম" data-en="Child's name">সন্তানের নাম</span> <i>*</i></label>
+            <input id="gdChild" type="text" placeholder="সন্তানের নাম" data-req />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="gdClass"><span data-bn="সন্তানের শ্রেণি" data-en="Child's class">সন্তানের শ্রেণি</span> <i>*</i></label>
+            <select id="gdClass" data-req>
+              <option value="">বাছাই করুন</option>
+              <option>১ম–৫ম শ্রেণি</option><option>৬ষ্ঠ–৮ম শ্রেণি</option><option>৯ম–১০ম (এসএসসি)</option>
+              <option>একাদশ–দ্বাদশ (এইচএসসি)</option><option>ও-লেভেল / এ-লেভেল</option><option>ভর্তি প্রস্তুতি</option>
+            </select>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="gdRelation" data-bn="সম্পর্ক" data-en="Relation">সম্পর্ক</label>
+            <select id="gdRelation">
+              <option>বাবা</option><option>মা</option><option>ভাই / বোন</option><option>অন্যান্য</option>
+            </select>
+            <small class="err"></small>
+          </div>
+        </div>
+
+        <!-- Tutor fields -->
+        <div class="grid2 role-fields" data-for="tutor" hidden>
+          <div class="field">
+            <label for="tuUni"><span data-bn="বিশ্ববিদ্যালয় / প্রতিষ্ঠান" data-en="University / Institution">বিশ্ববিদ্যালয় / প্রতিষ্ঠান</span> <i>*</i></label>
+            <input id="tuUni" type="text" placeholder="যেমন: Dhaka University" data-req />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="tuDept"><span data-bn="বিভাগ" data-en="Department">বিভাগ</span> <i>*</i></label>
+            <input id="tuDept" type="text" placeholder="যেমন: Physics" data-req />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="tuGender" data-bn="লিঙ্গ" data-en="Gender">লিঙ্গ</label>
+            <select id="tuGender"><option>পুরুষ</option><option>মহিলা</option><option>অন্যান্য</option></select>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="tuSubjects"><span data-bn="যে বিষয় পড়াবেন" data-en="Subjects you teach">যে বিষয় পড়াবেন</span> <i>*</i></label>
+            <input id="tuSubjects" type="text" placeholder="যেমন: গণিত, পদার্থবিজ্ঞান" data-req />
+            <small class="err"></small>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="regPass"><span data-bn="পাসওয়ার্ড" data-en="Password">পাসওয়ার্ড</span> <i>*</i></label>
+            <div class="pass">
+              <input id="regPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর" data-req />
+              <button type="button" class="pass__toggle" aria-label="পাসওয়ার্ড দেখুন">দেখুন</button>
+            </div>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="regPass2"><span data-bn="পাসওয়ার্ড আবার লিখুন" data-en="Confirm password">পাসওয়ার্ড আবার লিখুন</span> <i>*</i></label>
+            <div class="pass">
+              <input id="regPass2" type="password" autocomplete="new-password" placeholder="••••••" data-req />
+              <button type="button" class="pass__toggle" aria-label="পাসওয়ার্ড দেখুন">দেখুন</button>
+            </div>
+            <small class="err"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check"><input type="checkbox" id="regTerms" /> <span data-bn="আমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত" data-en="I agree to the terms and privacy policy">আমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত</span></label>
+          <small class="err"></small>
+        </div>
+
+        <p class="form-msg" id="registerMsg" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit" data-bn="রেজিস্ট্রেশন করুন" data-en="Register">রেজিস্ট্রেশন করুন</button>
+        <p class="switch"><span data-bn="আগেই অ্যাকাউন্ট আছে?" data-en="Already have an account?">আগেই অ্যাকাউন্ট আছে?</span> <a href="#" data-goto="login" data-bn="সাইন ইন করুন" data-en="Sign in">সাইন ইন করুন</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Profile modal ===== -->
+  <div class="modal" id="profileModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box modal__box--sm" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+      <div class="profile__head">
+        <div class="pphoto">
+          <span class="user__avatar user__avatar--lg" id="profileAvatar"></span>
+          <button type="button" class="pphoto__cam" id="profilePhotoCam" aria-label="প্রোফাইল ছবি পরিবর্তন করুন">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </button>
+          <input type="file" id="profilePhotoInput" class="sr-only" accept="image/*" tabindex="-1" aria-hidden="true" />
+        </div>
+        <div class="profile__who">
+          <h2 id="profileHeading"></h2>
+          <span class="role-badge" id="profileRole"></span>
+          <div class="pphoto__actions">
+            <button type="button" class="link-btn" id="profilePhotoChange">ছবি পরিবর্তন করুন</button>
+            <button type="button" class="link-btn link-btn--muted" id="profilePhotoRemove" hidden>ছবি সরান</button>
+          </div>
+          <small class="pphoto__err" id="profilePhotoErr" hidden></small>
+        </div>
+      </div>
+      <dl class="profile__list" id="profileList"></dl>
+    </div>
+  </div>
+
+  <!-- ===== Tutor detail modal ===== -->
+  <div class="modal" id="tutorModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box modal__box--lg" role="dialog" aria-modal="true" aria-labelledby="tdName">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+      <div class="td__head">
+        <img class="td__photo" id="tdPhoto" alt="" width="104" height="104" />
+        <div class="td__headtext">
+          <div class="td__tags" id="tdTags"></div>
+          <h2 class="td__name" id="tdName"></h2>
+          <p class="td__meta" id="tdMeta"></p>
+          <div class="td__rating" id="tdRating"></div>
+        </div>
+      </div>
+
+      <div class="td__stats" id="tdStats"></div>
+
+      <section class="td__sec">
+        <h3>পরিচিতি</h3>
+        <p id="tdAbout"></p>
+      </section>
+      <div class="td__cols">
+        <section class="td__sec">
+          <h3>যে বিষয় পড়ান</h3>
+          <div class="td__chips" id="tdSubjects"></div>
+        </section>
+        <section class="td__sec">
+          <h3>যে শ্রেণি পড়ান</h3>
+          <div class="td__chips" id="tdClasses"></div>
+        </section>
+        <section class="td__sec">
+          <h3>পছন্দের এলাকা</h3>
+          <div class="td__chips" id="tdAreas"></div>
+        </section>
+        <section class="td__sec">
+          <h3>পড়ানোর ধরন ও সময়</h3>
+          <dl class="td__dl" id="tdSchedule"></dl>
+        </section>
+      </div>
+      <section class="td__sec">
+        <h3>শিক্ষাগত যোগ্যতা</h3>
+        <ul class="td__edu" id="tdEdu"></ul>
+      </section>
+
+      <div class="td__cta" id="tdCta"></div>
+    </div>
+  </div>
+
+  <!-- ===== Post tuition modal ===== -->
+  <div class="modal" id="postModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="ptHeading">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+      <form id="postForm" class="auth-form" novalidate>
+        <h2 id="ptHeading">টিউশন পোস্ট করুন</h2>
+        <p class="auth-sub">কেমন টিউটর চান লিখুন। পোস্টটি টিউটররা দেখে আবেদন করবেন।</p>
+        <div class="grid2">
+          <div class="field"><label for="ptClass">শ্রেণি <i>*</i></label><select id="ptClass" data-req></select><small class="err"></small></div>
+          <div class="field"><label for="ptArea">এলাকা <i>*</i></label><select id="ptArea" data-req></select><small class="err"></small></div>
+        </div>
+        <div class="field">
+          <span class="field__label">যে বিষয় পড়াতে হবে <i>*</i></span>
+          <div class="pick" id="ptSubjects"></div>
+          <small class="err"></small>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="ptDays">সপ্তাহে কত দিন</label>
+            <select id="ptDays"><option value="2">২ দিন</option><option value="3" selected>৩ দিন</option><option value="4">৪ দিন</option><option value="5">৫ দিন</option><option value="6">৬ দিন</option></select><small class="err"></small></div>
+          <div class="field"><label for="ptTime">পছন্দের সময় <i>*</i></label><input id="ptTime" type="text" placeholder="যেমন: বিকাল ৪টা–৫টা" data-req /><small class="err"></small></div>
+          <div class="field"><label for="ptSalary">মাসিক বেতন (টাকা) <i>*</i></label><input id="ptSalary" type="text" inputmode="numeric" placeholder="যেমন: 5000" data-req /><small class="err"></small></div>
+          <div class="field"><label for="ptMode">পড়ানোর ধরন</label><select id="ptMode"><option>বাসায় গিয়ে</option><option>অনলাইন</option></select><small class="err"></small></div>
+          <div class="field"><label for="ptTutorGender">টিউটর চাই</label><select id="ptTutorGender"><option>যেকোনো</option><option>পুরুষ</option><option>মহিলা</option></select><small class="err"></small></div>
+          <div class="field"><label for="ptStudent">শিক্ষার্থী</label><select id="ptStudent"><option>ছাত্র</option><option>ছাত্রী</option></select><small class="err"></small></div>
+          <div class="field"><label for="ptMedium">মাধ্যম</label><select id="ptMedium"><option>বাংলা ভার্সন</option><option>ইংরেজি ভার্সন</option><option>ইংলিশ মিডিয়াম</option><option>মাদ্রাসা</option></select><small class="err"></small></div>
+        </div>
+        <div class="field"><label for="ptNote">আরও কিছু জানাতে চাইলে</label><textarea id="ptNote" rows="3" placeholder="যেমন: দুর্বল বিষয়, পরীক্ষার সময়, বিশেষ চাহিদা"></textarea><small class="err"></small></div>
+        <p class="form-msg" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">পোস্ট প্রকাশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Sell book modal ===== -->
+  <div class="modal" id="sellModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="sbHeading">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+      <form id="sellForm" class="auth-form" novalidate>
+        <h2 id="sbHeading">বই বিক্রি বা দান করুন</h2>
+        <p class="auth-sub">বইয়ের তথ্য আর একটি ছবি দিন, ক্রেতারা সহজে খুঁজে পাবেন।</p>
+        <div class="field">
+          <span class="field__label">আপনি কী করতে চান?</span>
+          <small class="err"></small>
+          <div class="seg seg--lg">
+            <label><input type="radio" name="sbType" value="sell" checked /><span>বিক্রি করব</span></label>
+            <label><input type="radio" name="sbType" value="free" /><span>বিনামূল্যে দান করব</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="sbTitle">বইয়ের নাম <i>*</i></label><input id="sbTitle" type="text" placeholder="যেমন: এসএসসি পদার্থবিজ্ঞান (বোর্ড বই)" data-req /><small class="err"></small></div>
+        <div class="grid2">
+          <div class="field"><label for="sbClass">শ্রেণি <i>*</i></label><select id="sbClass" data-req></select><small class="err"></small></div>
+          <div class="field"><label for="sbCat">বইয়ের ধরন <i>*</i></label><select id="sbCat" data-req></select><small class="err"></small></div>
+        </div>
+        <div class="field">
+          <span class="field__label">বইয়ের অবস্থা</span>
+          <div class="seg" id="sbCondWrap"></div>
+          <small class="err"></small>
+        </div>
+        <div class="grid2" id="sbPriceRow">
+          <div class="field"><label for="sbPrice">বিক্রির দাম (টাকা) <i>*</i></label><input id="sbPrice" type="text" inputmode="numeric" placeholder="যেমন: 250" data-req /><small class="err"></small></div>
+          <div class="field"><label for="sbOrig">নতুন বইয়ের দাম (ঐচ্ছিক)</label><input id="sbOrig" type="text" inputmode="numeric" placeholder="যেমন: 450" /><small class="err"></small></div>
+        </div>
+        <div class="field"><label for="sbArea">এলাকা <i>*</i></label><select id="sbArea" data-req></select><small class="err"></small></div>
+        <div class="field"><label for="sbDesc">বিবরণ</label><textarea id="sbDesc" rows="3" placeholder="কয়টি বই, কোন সালের সংস্করণ, দাগ বা লেখা আছে কিনা"></textarea><small class="err"></small></div>
+        <div class="field">
+          <span class="field__label">বইয়ের ছবি (ঐচ্ছিক)</span>
+          <label class="upload" for="sbPhoto">
+            <img id="sbPhotoPreview" alt="" hidden />
+            <span id="sbPhotoText"><b>ছবি বাছাই করুন</b><small>JPG বা PNG, ছবিটা ছোট করে রাখা হবে</small></span>
+            <input id="sbPhoto" type="file" accept="image/*" />
+          </label>
+          <small class="err"></small>
+        </div>
+        <p class="form-msg" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">পোস্ট প্রকাশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Book detail modal ===== -->
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box modal__box--lg" role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+      <button class="modal__close" type="button" data-close aria-label="বন্ধ করুন">&times;</button>
+      <div class="bd">
+        <div class="bd__cover" id="bdCover"></div>
+        <div class="bd__info">
+          <div class="td__tags" id="bdTags"></div>
+          <h2 class="bd__title" id="bdTitle"></h2>
+          <div class="bd__price" id="bdPrice"></div>
+          <dl class="td__dl bd__dl" id="bdFacts"></dl>
+          <p class="bd__desc" id="bdDesc"></p>
+        </div>
+      </div>
+      <div class="td__cta" id="bdCta"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
